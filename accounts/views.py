@@ -183,7 +183,43 @@ def member_detail(request):
 
     return render(request, 'dashboard/member_detail.html', {'member': member})
 
+@login_required
+@role_required('admin')
+def add_member(request):
+    if request.method == 'POST':
+        first_name   = request.POST.get('first_name')
+        last_name    = request.POST.get('last_name')
+        email        = request.POST.get('email')
+        phone_number = request.POST.get('phone_number')
+        national_id  = request.POST.get('national_id')
+        password     = request.POST.get('password')
+        id_image     = request.FILES.get('id_image')
 
+        # Validation
+        if User.objects.filter(email=email).exists():
+            return render(request, 'dashboard/add_member.html', {'error': 'A user with this email already exists.'})
+        if User.objects.filter(national_id=national_id).exists():
+            return render(request, 'dashboard/add_member.html', {'error': 'A user with this National ID already exists.'})
+
+        user = User.objects.create_user(
+            username=national_id,  # use national_id as username
+            email=email,
+            password=password,
+            first_name=first_name,
+            last_name=last_name,
+        )
+        user.phone_number = phone_number
+        user.national_id  = national_id
+        user.role         = 'member'
+        user.is_verified  = True   # admin-created members are auto-verified
+        if id_image:
+            user.id_image = id_image
+        user.save()
+
+        messages.success(request, f"{first_name} {last_name} has been added successfully.")
+        return redirect('admin_dashboard')
+
+    return render(request, 'dashboard/add_member.html')
     
 
 

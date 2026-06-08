@@ -15,4 +15,5 @@ urlpatterns = [
     path('verify-member/<int:user_id>/', views.verify_member, name='verify_member'),
     path('dashboard/admin/pending-members/', views.pending_members, name='pending_members'),
     path('detail/', views.member_detail, name='detail'),
+    path('admin/add-member/', views.add_member, name='add_member'),
 ]
