@@ -12,12 +12,7 @@
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: #f5f5f0;
-            color: #1a1a1a;
-        }
-
+        body { font-family: 'DM Sans', sans-serif; background: #f5f5f0; color: #1a1a1a; }
         a { text-decoration: none; }
 
         /* NAV */
@@ -38,47 +33,107 @@
             font-size: 1.2rem;
             color: #5DCAA5;
             font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo i { font-size: 22px; color: #5DCAA5; }
+        .logo span { color: #9FE1CB; font-size: 0.8rem; font-weight: 400; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .logo span {
+        .nav-link {
             color: #9FE1CB;
-            font-size: 0.8rem;
-            font-weight: 400;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-
-        .nav-btns { display: flex; gap: 12px; }
+        .nav-link:hover { background: rgba(255,255,255,0.07); color: #fff; }
+        .nav-link i { font-size: 16px; }
 
         .btn-primary {
             background: #1D9E75;
             color: #fff;
             border: none;
-            padding: 10px 24px;
+            padding: 9px 20px;
             border-radius: 8px;
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-family: 'DM Sans', sans-serif;
             transition: background 0.2s;
         }
-
         .btn-primary:hover { background: #0F6E56; color: #fff; }
 
-        .btn-secondary {
+        .btn-outline {
             background: transparent;
             color: #9FE1CB;
-            border: 1.5px solid rgba(159,225,203,0.4);
-            padding: 10px 24px;
+            border: 1.5px solid rgba(159,225,203,0.35);
+            padding: 9px 20px;
             border-radius: 8px;
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-family: 'DM Sans', sans-serif;
             transition: border-color 0.2s;
         }
+        .btn-outline:hover { border-color: #9FE1CB; color: #fff; }
 
-        .btn-secondary:hover { border-color: #9FE1CB; color: #9FE1CB; }
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: #9FE1CB;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: #04342C;
+            border-top: 0.5px solid rgba(159,225,203,0.1);
+            padding: 1rem 2rem;
+            gap: 8px;
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a {
+            color: #9FE1CB;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 10px 0;
+            border-bottom: 0.5px solid rgba(159,225,203,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .mobile-menu a:last-child { border-bottom: none; }
+        .mobile-menu a i { font-size: 18px; }
 
         /* HERO */
         .hero {
@@ -89,7 +144,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .hero::before {
             content: '';
             position: absolute;
@@ -98,7 +152,6 @@
             border-radius: 50%;
             background: rgba(29,158,117,0.15);
         }
-
         .hero::after {
             content: '';
             position: absolute;
@@ -109,7 +162,9 @@
         }
 
         .hero-badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             background: rgba(29,158,117,0.25);
             color: #9FE1CB;
             font-size: 13px;
@@ -117,7 +172,6 @@
             padding: 6px 16px;
             border-radius: 20px;
             margin-bottom: 1.5rem;
-            letter-spacing: 0.05em;
             position: relative;
             z-index: 1;
         }
@@ -131,7 +185,6 @@
             position: relative;
             z-index: 1;
         }
-
         .hero h1 span { color: #5DCAA5; }
 
         .hero p {
@@ -152,46 +205,32 @@
             position: relative;
             z-index: 1;
         }
-
         .hero-btns .btn-primary { padding: 13px 32px; font-size: 15px; }
-        .hero-btns .btn-secondary { padding: 13px 32px; font-size: 15px; }
+        .hero-btns .btn-outline { padding: 13px 32px; font-size: 15px; }
 
-        /* STATS BAR */
+        /* STATS */
         .stats-bar {
             background: #085041;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
         }
-
         .stat-item {
             padding: 1.2rem 2.5rem;
             text-align: center;
             border-right: 0.5px solid rgba(159,225,203,0.15);
         }
-
         .stat-item:last-child { border-right: none; }
-
         .stat-num {
             font-family: 'Playfair Display', serif;
             font-size: 1.6rem;
             font-weight: 700;
             color: #5DCAA5;
         }
-
-        .stat-label {
-            font-size: 12px;
-            color: #9FE1CB;
-            margin-top: 2px;
-        }
+        .stat-label { font-size: 12px; color: #9FE1CB; margin-top: 2px; }
 
         /* SECTIONS */
-        .section {
-            padding: 5rem 2rem;
-            max-width: 860px;
-            margin: 0 auto;
-        }
-
+        .section { padding: 5rem 2rem; max-width: 880px; margin: 0 auto; }
         .section-label {
             font-size: 12px;
             font-weight: 500;
@@ -200,7 +239,6 @@
             text-transform: uppercase;
             margin-bottom: 0.5rem;
         }
-
         .section-title {
             font-family: 'Playfair Display', serif;
             font-size: clamp(1.5rem, 3vw, 2.1rem);
@@ -208,12 +246,7 @@
             margin: 0 0 0.5rem;
             color: #1a1a1a;
         }
-
-        .section-sub {
-            font-size: 15px;
-            color: #666;
-            margin: 0 0 2.5rem;
-        }
+        .section-sub { font-size: 15px; color: #666; margin: 0 0 2.5rem; }
 
         /* FEATURES */
         .features-grid {
@@ -221,20 +254,16 @@
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 16px;
         }
-
         .feature-card {
             background: #fff;
             border: 0.5px solid #e0e0d8;
             border-radius: 12px;
             padding: 1.5rem;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, transform 0.2s;
         }
-
-        .feature-card:hover { border-color: #1D9E75; }
-
+        .feature-card:hover { border-color: #1D9E75; transform: translateY(-2px); }
         .feature-icon {
-            width: 42px;
-            height: 42px;
+            width: 44px; height: 44px;
             border-radius: 10px;
             background: #E1F5EE;
             display: flex;
@@ -242,26 +271,12 @@
             justify-content: center;
             margin-bottom: 1rem;
         }
+        .feature-icon i { font-size: 22px; color: #0F6E56; }
+        .feature-card h3 { font-size: 15px; font-weight: 500; margin: 0 0 8px; color: #1a1a1a; }
+        .feature-card p { font-size: 13px; color: #666; margin: 0; line-height: 1.6; }
 
-        .feature-icon i { font-size: 20px; color: #0F6E56; }
-
-        .feature-card h3 {
-            font-size: 15px;
-            font-weight: 500;
-            margin: 0 0 8px;
-            color: #1a1a1a;
-        }
-
-        .feature-card p {
-            font-size: 13px;
-            color: #666;
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        /* HOW IT WORKS */
+        /* STEPS */
         .steps { display: flex; flex-direction: column; }
-
         .step {
             display: flex;
             gap: 1.5rem;
@@ -269,12 +284,9 @@
             padding: 1.8rem 0;
             border-bottom: 0.5px solid #e0e0d8;
         }
-
         .step:last-child { border-bottom: none; }
-
         .step-num {
-            width: 38px;
-            height: 38px;
+            width: 40px; height: 40px;
             border-radius: 50%;
             background: #04342C;
             color: #5DCAA5;
@@ -287,63 +299,68 @@
             flex-shrink: 0;
             margin-top: 2px;
         }
-
-        .step h3 {
-            font-size: 16px;
-            font-weight: 500;
-            margin: 0 0 6px;
-            color: #1a1a1a;
-        }
-
-        .step p {
-            font-size: 14px;
-            color: #666;
-            margin: 0;
-            line-height: 1.7;
-        }
+        .step-icon { font-size: 20px; color: #0F6E56; margin-bottom: 6px; }
+        .step h3 { font-size: 16px; font-weight: 500; margin: 0 0 6px; color: #1a1a1a; }
+        .step p { font-size: 14px; color: #666; margin: 0; line-height: 1.7; }
 
         /* CTA */
-        .cta-section {
-            background: #04342C;
-            padding: 5rem 2rem;
-            text-align: center;
-        }
-
+        .cta-section { background: #04342C; padding: 5rem 2rem; text-align: center; }
         .cta-section h2 {
             font-family: 'Playfair Display', serif;
             font-size: clamp(1.5rem, 3vw, 2.1rem);
             color: #E1F5EE;
             margin: 0 0 1rem;
         }
-
-        .cta-section p {
-            color: #9FE1CB;
-            font-size: 15px;
-            margin: 0 0 2rem;
-        }
-
-        .cta-section .btn-primary {
-            font-size: 15px;
-            padding: 14px 40px;
-        }
+        .cta-section p { color: #9FE1CB; font-size: 15px; margin: 0 0 2rem; }
+        .cta-section .btn-primary { font-size: 15px; padding: 14px 40px; }
 
         /* FOOTER */
         footer {
             background: #04342C;
             border-top: 0.5px solid rgba(159,225,203,0.1);
-            padding: 1.5rem 2rem;
-            text-align: center;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #5DCAA5;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-logo i { font-size: 18px; }
+        footer p { font-size: 13px; color: rgba(159,225,203,0.4); }
+        .footer-links { display: flex; gap: 16px; }
+        .footer-links a { font-size: 13px; color: rgba(159,225,203,0.5); }
+        .footer-links a:hover { color: #9FE1CB; }
+
+        .divider { background: #e8e8e2; height: 1px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 1rem; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .hero { padding: 4rem 1.5rem 3rem; }
+            .section { padding: 3rem 1.5rem; }
+            .stat-item { padding: 1rem 1.5rem; }
+            footer { flex-direction: column; text-align: center; }
+            .footer-links { justify-content: center; }
+            .features-grid { grid-template-columns: 1fr; }
         }
 
-        footer p {
-            font-size: 13px;
-            color: rgba(159,225,203,0.4);
-        }
-
-        /* DIVIDER */
-        .divider {
-            background: #f5f5f0;
-            height: 1px;
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .hero-btns a { width: 100%; justify-content: center; }
+            .stats-bar { flex-direction: column; }
+            .stat-item { border-right: none; border-bottom: 0.5px solid rgba(159,225,203,0.15); }
         }
     </style>
 </head>
@@ -351,12 +368,52 @@
 
 <!-- NAV -->
 <nav>
-    <div class="logo">SavingLoan <span>Rwanda</span></div>
-    <div class="nav-btns">
-        <a href="{% url 'login' %}" class="btn-secondary">Login</a>
-        <a href="{% url 'register' %}" class="btn-primary">Join now</a>
+    <div class="logo">
+        <i class="ti ti-building-bank"></i>
+        SavingLoan <span>Rwanda</span>
     </div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}" class="nav-link"><i class="ti ti-home"></i> Home</a>
+        <a href="{% url 'about' %}" class="nav-link"><i class="ti ti-info-circle"></i> About</a>
+        <a href="{% url 'contact' %}" class="nav-link"><i class="ti ti-mail"></i> Contact</a>
+        {% if user.is_authenticated %}
+            {% if user.role == 'admin' %}
+                <a href="{% url 'admin_dashboard' %}" class="nav-link"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+            {% elif user.role == 'staff' %}
+                <a href="{% url 'staff_dashboard' %}" class="nav-link"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+            {% else %}
+                <a href="{% url 'member_dashboard' %}" class="nav-link"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+            {% endif %}
+            <a href="{% url 'logout' %}" class="btn-primary"><i class="ti ti-logout"></i> Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn-outline"><i class="ti ti-login"></i> Login</a>
+            <a href="{% url 'register' %}" class="btn-primary"><i class="ti ti-user-plus"></i> Join now</a>
+        {% endif %}
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="{% url 'home' %}"><i class="ti ti-home"></i> Home</a>
+    <a href="{% url 'about' %}"><i class="ti ti-info-circle"></i> About</a>
+    <a href="{% url 'contact' %}"><i class="ti ti-mail"></i> Contact</a>
+    {% if user.is_authenticated %}
+        {% if user.role == 'admin' %}
+            <a href="{% url 'admin_dashboard' %}"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+        {% elif user.role == 'staff' %}
+            <a href="{% url 'staff_dashboard' %}"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+        {% else %}
+            <a href="{% url 'member_dashboard' %}"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+        {% endif %}
+        <a href="{% url 'logout' %}"><i class="ti ti-logout"></i> Logout</a>
+    {% else %}
+        <a href="{% url 'login' %}"><i class="ti ti-login"></i> Login</a>
+        <a href="{% url 'register' %}"><i class="ti ti-user-plus"></i> Join now</a>
+    {% endif %}
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -366,8 +423,8 @@
     <h1>Save together,<br><span>grow together</span></h1>
     <p>A secure platform for your savings group — manage deposits, track loans, and stay on top of contributions with ease.</p>
     <div class="hero-btns">
-        <a href="{% url 'register' %}" class="btn-primary">Get started free</a>
-        <a href="{% url 'login' %}" class="btn-secondary">Sign in</a>
+        <a href="{% url 'register' %}" class="btn-primary"><i class="ti ti-user-plus"></i> Get started free</a>
+        <a href="{% url 'login' %}" class="btn-outline"><i class="ti ti-login"></i> Sign in</a>
     </div>
 </section>
 
@@ -376,10 +433,6 @@
     <div class="stat-item">
         <div class="stat-num">100%</div>
         <div class="stat-label">Secure transactions</div>
-    </div>
-    <div class="stat-item">
-        <div class="stat-num">3</div>
-        <div class="stat-label">User roles</div>
     </div>
     <div class="stat-item">
         <div class="stat-num">Auto</div>
@@ -395,7 +448,7 @@
 <div class="section">
     <div class="section-label">Features</div>
     <h2 class="section-title">Everything your group needs</h2>
-    <p class="section-sub">Built for SACCO-style savings groups in Rwanda</p>
+    <p class="section-sub">Built for  savings groups in Rwanda</p>
     <div class="features-grid">
         <div class="feature-card">
             <div class="feature-icon"><i class="ti ti-piggy-bank"></i></div>
@@ -441,6 +494,7 @@
         <div class="step">
             <div class="step-num">1</div>
             <div>
+                <div class="step-icon"><i class="ti ti-user-plus"></i></div>
                 <h3>Register and join</h3>
                 <p>Create your account, pay the membership fee, and get assigned to the group savings plan by the admin.</p>
             </div>
@@ -448,6 +502,7 @@
         <div class="step">
             <div class="step-num">2</div>
             <div>
+                <div class="step-icon"><i class="ti ti-upload"></i></div>
                 <h3>Deposit monthly and upload proof</h3>
                 <p>Make your monthly contribution to the group bank account and upload your bordereau. Staff verifies it in the system.</p>
             </div>
@@ -455,6 +510,7 @@
         <div class="step">
             <div class="step-num">3</div>
             <div>
+                <div class="step-icon"><i class="ti ti-cash"></i></div>
                 <h3>Apply for loans and track repayments</h3>
                 <p>Request a loan, get approved by staff, and repay on schedule. Once you've paid 50%, request a top-up loan.</p>
             </div>
@@ -466,14 +522,29 @@
 <div class="cta-section">
     <h2>Ready to join your savings group?</h2>
     <p>Create your account in minutes and start saving today.</p>
-    <a href="{% url 'register' %}" class="btn-primary">Create account</a>
+    <a href="{% url 'register' %}" class="btn-primary"><i class="ti ti-user-plus"></i> Create account</a>
 </div>
 
-
+<!-- FOOTER -->
 <footer>
-    <p>SavingLoan Rwanda &copy; 2026 — Built with Django</p>
-    <p>Designed for  savings groups in Rwanda. All rights reserved.</p>
+    <div class="footer-logo">
+        <i class="ti ti-building-bank"></i>
+        SavingLoan Rwanda
+    </div>
+    <p>&copy; 2026 — Designed for savings groups in Rwanda. All rights reserved.</p>
+    <div class="footer-links">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'login' %}">Login</a>
+    </div>
 </footer>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('mobileMenu');
+        menu.classList.toggle('open');
+    }
+</script>
 
 </body>
 </html>

@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Member Detail — SavingLoan Rwanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        /* reuse your existing styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; background: #f4f4ef; color: #1a1a1a; padding: 2rem; }
+        .page { max-width: 700px; margin: 0 auto; }
+        .back-link { display: inline-flex; align-items: center; gap: 6px; color: #888; font-size: 13px; text-decoration: none; margin-bottom: 1.5rem; }
+        .back-link:hover { color: #1a1a1a; }
+        .card { background: #fff; border: 0.5px solid #e0e0d8; border-radius: 14px; overflow: hidden; }
+        .card-header { padding: 1.5rem; border-bottom: 0.5px solid #f0f0e8; display: flex; align-items: center; gap: 1rem; }
+        .member-avatar-lg { width: 52px; height: 52px; border-radius: 50%; background: #1D9E75; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; font-weight: 700; flex-shrink: 0; }
+        .card-body { padding: 1.5rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #aaa; margin-bottom: 6px; }
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        .input-wrap i { position: absolute; left: 12px; font-size: 17px; color: #aaa; pointer-events: none; }
+        .form-input { width: 100%; padding: 10px 12px 10px 38px; border: 1px solid #e0e0d8; border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif; background: #fafaf8; outline: none; transition: border-color 0.2s; }
+        .form-input:focus { border-color: #1D9E75; background: #fff; }
+        .id-preview { width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid #e0e0d8; margin-bottom: 8px; }
+        .file-label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px dashed #c5c5bc; border-radius: 8px; background: #fafaf8; cursor: pointer; font-size: 13px; color: #666; }
+        .file-label:hover { border-color: #1D9E75; color: #0F6E56; }
+        .file-label i { font-size: 18px; color: #1D9E75; }
+        .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin: 1.5rem 0 1rem; display: flex; align-items: center; gap: 8px; }
+        .section-label::after { content: ''; flex: 1; height: 1px; background: #e0e0d8; }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+        .btn-gold { background: #e8b86d; color: #1a1a2e; }
+        .btn-gold:hover { background: #d4a055; }
+        .btn-secondary { background: #fff; color: #1a1a1a; border: 0.5px solid #e0e0d8; }
+        .btn-secondary:hover { border-color: #e8b86d; color: #e8b86d; }
+        .badge { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+        .badge-green { background: #E1F5EE; color: #0F6E56; }
+        .badge-yellow { background: #FFF8E1; color: #e65100; }
+        .not-found { text-align: center; padding: 4rem 2rem; color: #aaa; }
+        .not-found i { font-size: 48px; margin-bottom: 1rem; display: block; }
+        .success-msg { background: #E1F5EE; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #0F6E56; display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; }
+        @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <a href="{% url 'admin_dashboard' %}" class="back-link">
+        <i class="ti ti-arrow-left"></i> Back to Dashboard
+    </a>
+
+    {% if messages %}
+        {% for msg in messages %}
+        <div class="success-msg"><i class="ti ti-circle-check"></i> {{ msg }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if member %}
+    <div class="card">
+        <!-- HEADER -->
+        <div class="card-header">
+            <div class="member-avatar-lg">
+                {{ member.first_name|first|upper }}{{ member.last_name|first|upper }}
+            </div>
+            <div>
+                <div style="font-size:18px; font-weight:600;">{{ member.first_name }} {{ member.last_name }}</div>
+                <div style="font-size:13px; color:#888;">@{{ member.username }} &nbsp;·&nbsp;
+                    {% if member.is_verified %}
+                    <span class="badge badge-green">Verified</span>
+                    {% else %}
+                    <span class="badge badge-yellow">Pending</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- EDIT FORM -->
+        <div class="card-body">
+            <form method="POST" action="{% url 'detail' %}?national_id={{ member.national_id }}" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="section-label">Personal Info</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <div class="input-wrap">
+                            <i class="ti ti-user"></i>
+                            <input class="form-input" type="text" name="first_name" value="{{ member.first_name }}" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <div class="input-wrap">
+                            <i class="ti ti-user"></i>
+                            <input class="form-input" type="text" name="last_name" value="{{ member.last_name }}" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <div class="input-wrap">
+                        <i class="ti ti-mail"></i>
+                        <input class="form-input" type="email" name="email" value="{{ member.email }}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <div class="input-wrap">
+                        <i class="ti ti-phone"></i>
+                        <input class="form-input" type="tel" name="phone_number" value="{{ member.phone_number }}">
+                    </div>
+                </div>
+
+                <div class="section-label">Identity</div>
+
+                <div class="form-group">
+                    <label class="form-label">National ID Number</label>
+                    <div class="input-wrap">
+                        <i class="ti ti-id-badge"></i>
+                        <input class="form-input" type="text" name="national_id" value="{{ member.national_id }}"
+                               maxlength="16" minlength="16" pattern="\d{16}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ID Image</label>
+                    {% if member.id_image %}
+                    <img src="{{ member.id_image.url }}" class="id-preview" alt="National ID">
+                    {% endif %}
+                    <label class="file-label" for="id_image">
+                        <i class="ti ti-upload"></i>
+                        <span>Upload new ID image (leave blank to keep current)</span>
+                    </label>
+                    <input type="file" id="id_image" name="id_image" accept="image/*" style="display:none;">
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:1rem;">
+                    <button type="submit" class="btn btn-gold">
+                        <i class="ti ti-device-floppy"></i> Save Changes
+                    </button>
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
+                        <i class="ti ti-x"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="card">
+        <div class="not-found">
+            <i class="ti ti-user-off" style="color:#e0e0d8;"></i>
+            <p style="font-size:15px; color:#555; margin-bottom:8px;">Member not found</p>
+            <p style="font-size:13px;">No member with that National ID exists.</p>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+</body>
+</html>

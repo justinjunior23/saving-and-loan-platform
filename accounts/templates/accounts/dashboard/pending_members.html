@@ -1,0 +1,377 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Verification — SavingLoan Rwanda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; background: #f4f4ef; color: #1a1a1a; display: flex; min-height: 100vh; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px; background: #1a1a2e; min-height: 100vh;
+            display: flex; flex-direction: column;
+            position: fixed; top: 0; left: 0; z-index: 50; transition: transform 0.3s;
+        }
+        .sidebar-logo { padding: 1.5rem; border-bottom: 0.5px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+        .sidebar-logo i { font-size: 24px; color: #e8b86d; }
+        .sidebar-logo span { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #e8b86d; font-weight: 700; }
+        .sidebar-logo small { display: block; font-size: 11px; color: rgba(255,255,255,0.4); }
+        .sidebar-nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+        .nav-section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.25); padding: 0.5rem 1.5rem; margin-top: 0.5rem; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px; padding: 10px 1.5rem;
+            color: rgba(255,255,255,0.55); font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.2s; text-decoration: none; border-left: 3px solid transparent;
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .nav-item.active { background: rgba(232,184,109,0.12); color: #e8b86d; border-left-color: #e8b86d; }
+        .nav-item i { font-size: 18px; }
+        .nav-badge { margin-left: auto; background: #e8b86d; color: #1a1a2e; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; }
+        .sidebar-footer { padding: 1rem 1.5rem; border-top: 0.5px solid rgba(255,255,255,0.08); }
+        .user-info { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #e8b86d; display: flex; align-items: center; justify-content: center; color: #1a1a2e; font-size: 15px; font-weight: 700; flex-shrink: 0; }
+        .user-name { font-size: 13px; font-weight: 500; color: #fff; }
+        .user-role { font-size: 11px; color: rgba(255,255,255,0.4); }
+        .logout-btn { background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.4); font-size: 13px; padding: 6px 0; transition: color 0.2s; width: 100%; }
+        .logout-btn:hover { color: #ff6b6b; }
+
+        /* MAIN */
+        .main { margin-left: 240px; flex: 1; display: flex; flex-direction: column; }
+        .topbar { background: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 0.5px solid #e0e0d8; position: sticky; top: 0; z-index: 40; }
+        .topbar-left { display: flex; align-items: center; gap: 12px; }
+        .back-btn { display: flex; align-items: center; gap: 6px; color: #888; font-size: 13px; text-decoration: none; padding: 6px 10px; border-radius: 8px; transition: all 0.2s; }
+        .back-btn:hover { background: #f4f4ef; color: #1a1a1a; }
+        .topbar-title { font-size: 18px; font-weight: 500; }
+        .topbar-title span { font-size: 13px; color: #888; font-weight: 400; margin-left: 8px; }
+        .hamburger-mobile { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 4px; }
+        .hamburger-mobile span { display: block; width: 20px; height: 2px; background: #666; border-radius: 2px; }
+
+        .content { padding: 2rem; flex: 1; }
+
+        /* PAGE HEADER */
+        .page-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+        }
+        .page-header h1 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #1a1a1a; margin-bottom: 4px; }
+        .page-header p { font-size: 13px; color: #888; }
+        .count-badge { display: inline-flex; align-items: center; gap: 6px; background: #FFF8E8; color: #b8860b; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 10px; }
+
+        /* MEMBER CARDS GRID */
+        .members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+
+        .member-card {
+            background: #fff; border: 0.5px solid #e0e0d8; border-radius: 14px;
+            overflow: hidden; transition: box-shadow 0.2s;
+        }
+        .member-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+        .member-card-top {
+            padding: 1.2rem 1.5rem;
+            display: flex; align-items: center; gap: 12px;
+            border-bottom: 0.5px solid #f0f0e8;
+        }
+        .member-avatar-lg {
+            width: 44px; height: 44px; border-radius: 12px; background: #1D9E75;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 18px; font-weight: 700; flex-shrink: 0;
+        }
+        .member-card-name { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+        .member-card-username { font-size: 12px; color: #888; margin-top: 2px; }
+        .member-card-date { margin-left: auto; font-size: 11px; color: #aaa; text-align: right; }
+
+        .member-card-details { padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: 8px; }
+        .detail-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+        .detail-row i { font-size: 15px; color: #aaa; flex-shrink: 0; width: 18px; }
+        .detail-row span { color: #555; }
+        .detail-row code { font-size: 12px; background: #f4f4ef; padding: 2px 7px; border-radius: 4px; color: #1a1a1a; letter-spacing: 0.05em; }
+
+        /* ID IMAGE */
+        .id-image-section { padding: 0 1.5rem 1rem; }
+        .id-image-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin-bottom: 6px; }
+        .id-image-wrap {
+            border: 1px dashed #d0d0c8; border-radius: 8px; overflow: hidden;
+            cursor: pointer; transition: border-color 0.2s; height: 90px;
+            display: flex; align-items: center; justify-content: center;
+            background: #fafaf8; position: relative;
+        }
+        .id-image-wrap:hover { border-color: #e8b86d; }
+        .id-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .id-image-wrap .no-image { font-size: 12px; color: #aaa; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .id-image-wrap .no-image i { font-size: 24px; }
+
+        /* ACTION BUTTONS */
+        .member-card-actions {
+            padding: 1rem 1.5rem;
+            border-top: 0.5px solid #f0f0e8;
+            display: flex; gap: 8px;
+        }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-decoration: none; }
+        .btn-approve { background: #E1F5EE; color: #0F6E56; flex: 1; justify-content: center; }
+        .btn-approve:hover { background: #1D9E75; color: #fff; }
+        .btn-reject { background: #FFEBEE; color: #c62828; flex: 1; justify-content: center; }
+        .btn-reject:hover { background: #c62828; color: #fff; }
+
+        /* EMPTY */
+        .empty-wrap { display: flex; align-items: center; justify-content: center; min-height: 50vh; }
+        .empty-card { text-align: center; padding: 3rem 2rem; }
+        .empty-icon { width: 72px; height: 72px; border-radius: 20px; background: #E1F5EE; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+        .empty-icon i { font-size: 36px; color: #1D9E75; }
+        .empty-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #1a1a1a; margin-bottom: 8px; }
+        .empty-card p { font-size: 13px; color: #888; margin-bottom: 1.5rem; }
+
+        /* MODAL */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; align-items: center; justify-content: center; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: #fff; border-radius: 16px; padding: 1.5rem; max-width: 540px; width: 90%; position: relative; }
+        .modal-box img { width: 100%; border-radius: 8px; margin-bottom: 1rem; }
+        .modal-close { position: absolute; top: 12px; right: 12px; background: #f4f4ef; border: none; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .modal-close i { font-size: 18px; color: #666; }
+        .modal-name { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+        .modal-id { font-size: 12px; color: #888; }
+        .modal-actions { display: flex; gap: 8px; margin-top: 1rem; }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main { margin-left: 0; }
+            .hamburger-mobile { display: flex; }
+            .content { padding: 1rem; }
+            .members-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <i class="ti ti-building-bank"></i>
+        <div><span>SavingLoan</span><small>Admin Panel</small></div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <a href="{% url 'admin_dashboard' %}" class="nav-item">
+            <i class="ti ti-layout-dashboard"></i> Dashboard
+        </a>
+        <div class="nav-section-label">Members</div>
+        <a href="#" class="nav-item">
+            <i class="ti ti-users"></i> All Members
+        </a>
+        <a href="{% url 'pending_members' %}" class="nav-item active">
+            <i class="ti ti-user-check"></i> Pending Verification
+            {% if pending_members %}
+            <span class="nav-badge">{{ pending_members|length }}</span>
+            {% endif %}
+        </a>
+        <div class="nav-section-label">Savings</div>
+        <a href="#" class="nav-item"><i class="ti ti-piggy-bank"></i> All Savings</a>
+        <a href="#" class="nav-item"><i class="ti ti-file-check"></i> Verify Deposits</a>
+        <a href="#" class="nav-item"><i class="ti ti-receipt"></i> Transactions</a>
+        <div class="nav-section-label">Loans</div>
+        <a href="#" class="nav-item"><i class="ti ti-cash"></i> All Loans</a>
+        <a href="#" class="nav-item"><i class="ti ti-clock"></i> Pending Approvals</a>
+        <a href="#" class="nav-item"><i class="ti ti-calendar-due"></i> Repayments</a>
+        <div class="nav-section-label">System</div>
+        <a href="#" class="nav-item"><i class="ti ti-alert-triangle"></i> Penalties</a>
+        <a href="#" class="nav-item"><i class="ti ti-chart-bar"></i> Reports</a>
+        <a href="#" class="nav-item"><i class="ti ti-settings"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}</div>
+            <div>
+                <div class="user-name">{{ request.user.first_name }} {{ request.user.last_name }}</div>
+                <div class="user-role">Administrator</div>
+            </div>
+        </div>
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                <i class="ti ti-logout"></i> Logout
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="hamburger-mobile" onclick="toggleSidebar()">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="{% url 'admin_dashboard' %}" class="back-btn">
+                <i class="ti ti-arrow-left"></i> Back
+            </a>
+            <div class="topbar-title">
+                Pending Verification <span>Members</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <div class="page-header">
+            <div>
+                <h1>Pending Verification</h1>
+                <p>Review each member's National ID image and approve or reject their account.</p>
+            </div>
+            {% if pending_members %}
+            <div class="count-badge">
+                <i class="ti ti-clock"></i>
+                {{ pending_members|length }} member{{ pending_members|length|pluralize }} waiting
+            </div>
+            {% endif %}
+        </div>
+
+        {% if pending_members %}
+        <div class="members-grid">
+            {% for member in pending_members %}
+            <div class="member-card">
+
+                <!-- TOP: name + joined -->
+                <div class="member-card-top">
+                    <div class="member-avatar-lg">
+                        {{ member.first_name|first|upper }}{{ member.last_name|first|upper }}
+                    </div>
+                    <div>
+                        <div class="member-card-name">{{ member.first_name }} {{ member.last_name }}</div>
+                        <div class="member-card-username">@{{ member.username }}</div>
+                    </div>
+                    <div class="member-card-date">
+                        Joined<br>{{ member.date_joined|date:"d M Y" }}
+                    </div>
+                </div>
+
+                <!-- DETAILS -->
+                <div class="member-card-details">
+                    <div class="detail-row">
+                        <i class="ti ti-id-badge"></i>
+                        <span>National ID:</span>
+                        <code>{{ member.national_id }}</code>
+                    </div>
+                    <div class="detail-row">
+                        <i class="ti ti-mail"></i>
+                        <span>{{ member.email }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="ti ti-phone"></i>
+                        <span>{{ member.phone_number }}</span>
+                    </div>
+                </div>
+
+                <!-- ID IMAGE -->
+                <div class="id-image-section">
+                    <div class="id-image-label">National ID Image</div>
+                    <div class="id-image-wrap"
+                         onclick="{% if member.id_image %}openModal('{{ member.id_image.url }}', '{{ member.first_name }} {{ member.last_name }}', '{{ member.national_id }}', {{ member.id }}){% endif %}">
+                        {% if member.id_image %}
+                            <img src="{{ member.id_image.url }}" alt="National ID of {{ member.first_name }}">
+                        {% else %}
+                            <div class="no-image">
+                                <i class="ti ti-photo-off"></i>
+                                <span>No image uploaded</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="member-card-actions">
+                    <form method="POST" action="{% url 'verify_member' member.id %}" style="flex:1;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="approve">
+                        <button type="submit" class="btn btn-approve" style="width:100%;">
+                            <i class="ti ti-circle-check"></i> Approve
+                        </button>
+                    </form>
+                    <form method="POST" action="{% url 'verify_member' member.id %}" style="flex:1;"
+                          onsubmit="return confirm('Reject and permanently delete {{ member.first_name }}\'s account?')">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="reject">
+                        <button type="submit" class="btn btn-reject" style="width:100%;">
+                            <i class="ti ti-circle-x"></i> Reject
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="empty-wrap">
+            <div class="empty-card">
+                <div class="empty-icon"><i class="ti ti-circle-check"></i></div>
+                <h3>All caught up!</h3>
+                <p>There are no members waiting for verification right now.</p>
+                <a href="{% url 'admin_dashboard' %}" class="btn" style="background:#1a1a2e; color:#e8b86d; margin:0 auto;">
+                    <i class="ti ti-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- ID IMAGE MODAL -->
+<div class="modal-overlay" id="imageModal" onclick="closeModal(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModalDirect()"><i class="ti ti-x"></i></button>
+        <img id="modalImg" src="" alt="National ID">
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-id" id="modalIdText"></div>
+        <div class="modal-actions">
+            <form method="POST" id="modalApproveForm" style="flex:1;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" class="btn btn-approve" style="width:100%;">
+                    <i class="ti ti-circle-check"></i> Approve
+                </button>
+            </form>
+            <form method="POST" id="modalRejectForm" style="flex:1;"
+                  onsubmit="return confirm('Reject and delete this account?')">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reject">
+                <button type="submit" class="btn btn-reject" style="width:100%;">
+                    <i class="ti ti-circle-x"></i> Reject
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function openModal(src, name, nationalId, userId) {
+        document.getElementById('modalImg').src = src;
+        document.getElementById('modalName').textContent = name;
+        document.getElementById('modalIdText').textContent = 'National ID: ' + nationalId;
+        const base = '/verify-member/' + userId + '/';
+        document.getElementById('modalApproveForm').action = base;
+        document.getElementById('modalRejectForm').action = base;
+        document.getElementById('imageModal').classList.add('open');
+    }
+
+    function closeModal(e) {
+        if (e.target === document.getElementById('imageModal')) closeModalDirect();
+    }
+
+    function closeModalDirect() {
+        document.getElementById('imageModal').classList.remove('open');
+    }
+</script>
+
+</body>
+</html>

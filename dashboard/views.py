@@ -4,6 +4,9 @@ from savings.models import SavingsAccount, Deposit
 from loans.models import LoanRequest, LoanRepayment
 from savings.models import SavingsAccount, Deposit, PaymentProof
 from django.db.models import Sum, Avg
+from .decorators import role_required 
+from penalities.models import SavingsPenalty, LoanPenalty
+from accounts.models import User
 
 @login_required
 def member_dashboard(request):
@@ -31,14 +34,9 @@ def member_dashboard(request):
         'can_topup': active_loan.can_topup if active_loan else False,
     }
     return render(request, 'dashboard/member_dashboard.html', context)
-from django.shortcuts import render
-from django.contrib.auth.decorators import login_required
-from django.db.models import Sum, Avg, Count
-from accounts.models import User
-from savings.models import SavingsAccount, Deposit, PaymentProof
-from loans.models import LoanRequest, LoanRepayment
-from penalities.models import SavingsPenalty, LoanPenalty
-from .decorators import role_required  # the decorator we built earlier
+
+
+
 
 
 @login_required
